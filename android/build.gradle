@@ -1,26 +1,56 @@
-plugins {
-    id "com.android.application" version "8.13.2" apply false
-    id "com.android.library" version "8.13.2" apply false
-    id "org.jetbrains.kotlin.android" version "2.2.21" apply false
+/**
+ * Структура взята из шаблона React Native 0.87 (`@react-native-community/template`).
+ *
+ * Версии AGP, Kotlin и react-native-gradle-plugin здесь намеренно **не задаются**:
+ * ими управляет сам RN через composite build
+ * `includeBuild("../node_modules/@react-native/gradle-plugin")`. Прежний вариант
+ * прибивал AGP гвоздями в блоке `plugins { id "com.android.application" version … }`,
+ * и с RN 0.87 это ломало сборку: RNGP всё равно подтягивал свой AGP 9, а объявленная
+ * версия игнорировалась — конфликт вылезал как «plugin is no longer required» и
+ * «does not specify compileSdk».
+ */
+buildscript {
+    ext {
+        compileSdkVersion = 36
+        targetSdkVersion  = 36
+        minSdkVersion     = 24
 
-    // Provided by includeBuild("../node_modules/@react-native/gradle-plugin")
-    id "com.facebook.react" apply false
+        // Выровнено с шаблоном 0.87: более старые build-tools и NDK
+        // AGP этой версии уже не обещает поддерживать.
+        buildToolsVersion = "37.0.0"
+        ndkVersion        = "27.1.12297006"
+        kotlinVersion     = "2.2.0"
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath("com.android.tools.build:gradle")
+        classpath("com.facebook.react:react-native-gradle-plugin")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin")
+    }
 }
 
-ext {
-    // Android SDK / Tools (AGP 8.13 supports API 36) :contentReference[oaicite:2]{index=2}
-    compileSdkVersion = 36
-    targetSdkVersion  = 36
-    minSdkVersion     = 24
-
-    // As per AGP compatibility defaults (can be installed via SDK Manager) :contentReference[oaicite:3]{index=3}
-    buildToolsVersion = "35.0.0"
-    ndkVersion        = "27.0.12077973"
-}
+apply plugin: "com.facebook.react.rootproject"
 
 allprojects {
     repositories {
         google()
         mavenCentral()
+    }
+}
+
+allprojects {
+    // AGP 9 требует, чтобы пространство имён было уникальным, а io.github.zhongwuzw
+    // 2.4.0 отдаёт `com.tencent.mmkv` сразу из двух артефактов — mmkv и annotation,
+    // из-за чего слияние манифестов падает. В 2.4.1 это разведено.
+    //
+    // Поднимается только нативный артефакт: npm-пакеты react-native-mmkv и
+    // react-native-nitro-modules по решению владельца не трогаются вовсе.
+    configurations.configureEach {
+        resolutionStrategy {
+            force "io.github.zhongwuzw:mmkv:2.4.1"
+        }
     }
 }

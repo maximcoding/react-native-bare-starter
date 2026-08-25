@@ -13,6 +13,8 @@ module.exports = {
         },
       },
     ],
-    'react-native-reanimated/plugin',
+    // Плагин переехал в worklets: `react-native-reanimated/plugin` в 4.x —
+    // лишь реэкспорт `react-native-worklets/plugin`. Держать последним.
+    'react-native-worklets/plugin',
   ],
 }

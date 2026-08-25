@@ -226,11 +226,7 @@ export default function OnboardingScreen() {
   }
 
   return (
-    <ScreenWrapper
-      disableTopInset
-      disableBottomInset
-      statusBarProps={{ translucent: true, backgroundColor: 'transparent' }}
-    >
+    <ScreenWrapper disableTopInset disableBottomInset>
       {/* Ambient glow */}
       <View style={styles.glowWrap} pointerEvents="none">
         <View

@@ -431,14 +431,7 @@ export default function AuthScreen() {
   )
 
   return (
-    <ScreenWrapper
-      disableTopInset
-      disableBottomInset
-      statusBarProps={{
-        translucent: true,
-        backgroundColor: 'transparent',
-      }}
-    >
+    <ScreenWrapper disableTopInset disableBottomInset>
       {/* Ambient glow (two layers) */}
       <View style={styles.glowWrap} pointerEvents="none">
         <View

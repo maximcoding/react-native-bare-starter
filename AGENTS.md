@@ -66,7 +66,10 @@ Use path alias `@/` only (e.g. `@/navigation/`, `@/session/`, `@/config/`, `@/i1
 ## Don'ts
 
 - Do not add new dependencies without an agreed process.
-- **Never change package versions in `package.json` or `package-lock.json`.** Do not upgrade, downgrade, or replace any dependency. If a version mismatch is causing a bug, fix the consuming code to match the installed version — do not touch the package files.
+- **Never change package versions on your own initiative.** Do not upgrade, downgrade, or replace a dependency
+  to work around a bug: fix the consuming code to match the installed version instead. Version changes happen
+  only as their own deliberate piece of work, asked for by the owner — as the React Native 0.87 upgrade was —
+  and never folded into an unrelated change, because a break that follows a mixed diff cannot be attributed.
 - No Tailwind, NativeWind, or Styled Components.
 - No `fetch`; use project HTTP/transport layer only.
 - No raw colors or spacing in UI; use theme tokens.

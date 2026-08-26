@@ -1,43 +1,30 @@
 import React from 'react'
-import {
-  Platform,
-  StatusBar,
-  type StatusBarProps,
-  useColorScheme,
-} from 'react-native'
+import { StatusBar, type StatusBarProps, useColorScheme } from 'react-native'
 import { useTheme } from '@/shared/theme'
 
 export type ThemedStatusBarProps = StatusBarProps
 
 /**
  * Status bar styled from app theme and resolved light/dark (includes `mode === 'system'`).
- * Android defaults to non-translucent so layout aligns predictably with SafeAreaView.
+ *
+ * Only `barStyle` is set. React Native 0.87 removed `backgroundColor` and
+ * `translucent` from `StatusBar`: Android now draws edge-to-edge always, so the
+ * bar has no background of its own to colour — what shows behind it is whatever
+ * the screen paints there. `ScreenWrapper` already paints it, via the themed
+ * background on its `SafeAreaView`, so the visible result is unchanged.
+ *
  * @see https://reactnavigation.org/docs/status-bar
  */
-export function ThemedStatusBar({
-  barStyle,
-  backgroundColor,
-  translucent,
-  ...rest
-}: ThemedStatusBarProps) {
-  const { theme, mode } = useTheme()
+export function ThemedStatusBar({ barStyle, ...rest }: ThemedStatusBarProps) {
+  const { mode } = useTheme()
   const systemScheme = useColorScheme()
   const isDark =
     mode === 'dark' || (mode === 'system' && systemScheme === 'dark')
-
-  const resolvedTranslucent =
-    translucent !== undefined
-      ? translucent
-      : Platform.OS === 'android'
-        ? false
-        : undefined
 
   return (
     <StatusBar
       {...rest}
       barStyle={barStyle ?? (isDark ? 'light-content' : 'dark-content')}
-      backgroundColor={backgroundColor ?? theme.colors.background}
-      translucent={resolvedTranslucent}
     />
   )
 }

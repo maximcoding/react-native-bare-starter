@@ -2,7 +2,7 @@
 
 [![Use this template](https://img.shields.io/badge/Use%20this%20template-2ea44f?logo=github&logoColor=white)](https://github.com/maximcoding/react-native-starter/generate)
 ![CI](https://github.com/maximcoding/react-native-starter/actions/workflows/ci.yml/badge.svg)
-![React Native](https://img.shields.io/badge/React%20Native-0.82.1-61DAFB?logo=react&logoColor=white)
+![React Native](https://img.shields.io/badge/React%20Native-0.87.0-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
@@ -10,7 +10,7 @@ React native starter project (no Expo) - modern state management, fast storage, 
 
 ## ✨ Features Included
 
-- **🧱 Bare React Native 0.82.1** — full native control, (no Expo lock-in)
+- **🧱 Bare React Native 0.87.0** — full native control, (no Expo lock-in)
 - **🧭 React Navigation 7.x** — stacks, tabs, modals, predefined presets and options
 - **📦 TanStack Query 5.x** — Framework agnostic powerful server data fetching library. Caching, updating, retries, invalidation, and persistence.
 - **🪶 Zustand 5.x** — A small 1KB size, fast state management hook-based API. Eliminating boilerplates and prop drilling.

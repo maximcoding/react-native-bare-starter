@@ -8,7 +8,7 @@ Production-oriented React Native starter for mobile apps: feature-first architec
 
 ## Tech Stack
 
-- **Framework:** React Native 0.82.1 (bare workflow)
+- **Framework:** React Native 0.87.0 (bare workflow)
 - **Language:** TypeScript (strict)
 - **State Management:** Zustand (`src/shared/stores/`); TanStack React Query for server state
 - **Navigation:** React Navigation v7; `src/navigation/routes.ts`, `root-param-list.ts`
@@ -164,7 +164,8 @@ Figma MCP is configured for design-to-code (get_design_context, etc.). Use for F
 ## Common Pitfalls — Do NOT
 
 - Do NOT add new npm packages without asking/RFC.
-- Do NOT change any package version in `package.json` or `package-lock.json`. Fix consuming code to match the installed version instead.
+- Do NOT change package versions on your own initiative — fix consuming code to match what is installed.
+  A version bump is its own task, asked for by the owner, never a side effect of another change.
 - Do NOT use `fetch`; use project HTTP/transport only.
 - Do NOT put feature logic in `src/shared/components/ui/` or `src/shared/stores/`.
 - Do NOT use raw colors/spacing/fonts in UI; use theme tokens.

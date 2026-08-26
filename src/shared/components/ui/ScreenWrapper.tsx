@@ -53,7 +53,9 @@ export function ScreenWrapper({
       style={[styles.safeArea, { backgroundColor: bg }]}
       edges={safeEdges}
     >
-      <FocusAwareStatusBar backgroundColor={bg} {...statusBarProps} />
+      {/* Цвет за строкой состояния задаёт фон SafeAreaView выше: в RN 0.87
+          у StatusBar своего фона больше нет (Android рисует edge-to-edge). */}
+      <FocusAwareStatusBar {...statusBarProps} />
 
       {header ? <View style={styles.header}>{header}</View> : null}
 
